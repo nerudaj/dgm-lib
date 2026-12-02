@@ -36,62 +36,7 @@ namespace dgm
             view = defaultView;
         }
 
-    protected:
-        /**
-         *  Container holding transform effect
-         */
-        template<typename T>
-        struct Effect
-        {
-            float elapsed = 0.f;  // How much time elapsed in seconds
-            float duration = 0.f; // How much time effect should take in seconds
-            EasingFunc easing;    // Easing functions for animation
-            T start = T();        // Starting value for animation
-            T amount = T();       // Offset value from start to end
-
-            /**
-             *  Update elapsed and use it to compute
-             *  parameter t for animation (also ease
-             *  this parameter using EasingFunc).
-             */
-            float update(const dgm::Time& time);
-
-            /**
-             * Is effect still animating?
-             */
-            [[nodiscard]] constexpr bool isActive() const noexcept
-            {
-                return elapsed < duration;
-            }
-
-            /**
-             *  Shorthand for initialization of this object
-             */
-            void
-            init(T start, T amount, const sf::Time& duration, EasingFunc f);
-        };
-
-        /**
-         *  Dedicated structure for screen shake effect. It should rapidly move
-         * the camera around a center point in random directions. For this
-         * purpose we use predefined set of randomly generated numbers.
-         */
-        struct ShakeEffect : public Effect<sf::Vector2f>
-        {
-            float hold =
-                0.f; // how long should position be held before changing
-        };
-
-        Effect<sf::Vector2f> moveEffect;
-        Effect<float> zoomEffect;
-        Effect<sf::Angle> rotationEffect;
-        ShakeEffect shakeEffect;
-
-        [[nodiscard]] dgm::Rect getViewBoundingBox() const
-        {
-            return dgm::Rect(
-                view.getCenter() - view.getSize() / 2.f, view.getSize());
-        }
+    
 
     public:
         [[nodiscard]] constexpr const sf::View&
@@ -259,7 +204,63 @@ namespace dgm
             EasingFunc f = [](float) -> float { return 1.f; },
             const sf::Time& hold = sf::milliseconds(20));
 
+    private:
+        /**
+         *  Container holding transform effect
+         */
+        template<typename T>
+        struct Effect
+        {
+            float elapsed = 0.f;  // How much time elapsed in seconds
+            float duration = 0.f; // How much time effect should take in seconds
+            EasingFunc easing;    // Easing functions for animation
+            T start = T();        // Starting value for animation
+            T amount = T();       // Offset value from start to end
+
+            /**
+             *  Update elapsed and use it to compute
+             *  parameter t for animation (also ease
+             *  this parameter using EasingFunc).
+             */
+            float update(const dgm::Time& time);
+
+            /**
+             * Is effect still animating?
+             */
+            [[nodiscard]] constexpr bool isActive() const noexcept
+            {
+                return elapsed < duration;
+            }
+
+            /**
+             *  Shorthand for initialization of this object
+             */
+            void
+            init(T start, T amount, const sf::Time& duration, EasingFunc f);
+        };
+
+        /**
+         *  Dedicated structure for screen shake effect. It should rapidly move
+         * the camera around a center point in random directions. For this
+         * purpose we use predefined set of randomly generated numbers.
+         */
+        struct [[nodiscard]] ShakeEffect final : public Effect<sf::Vector2f>
+        {
+            float hold =
+                0.f; // how long should position be held before changing
+        };
+
+        [[nodiscard]] dgm::Rect getViewBoundingBox() const
+        {
+            return dgm::Rect(
+                view.getCenter() - view.getSize() / 2.f, view.getSize());
+        }
+
     protected:
+        Effect<sf::Vector2f> moveEffect;
+        Effect<float> zoomEffect;
+        Effect<sf::Angle> rotationEffect;
+        ShakeEffect shakeEffect;
         sf::View view;
         sf::View defaultView;
         sf::Vector2f basePosition;
