@@ -50,9 +50,7 @@ jobs:
         cmake --build --preset clang --config Debug
       shell: bash
 
-    # Github Actions don't have X server and therefore
-    # some tests cannot pass, so we need to exclude them
-    #- name: Test
-    #  run: |
-    #    ctest --rerun-failed --output-on-failure -- ~[App]
-    #  shell: bash
+    - name: Test
+      run: |
+        cmake --build --preset clang --config Debug -E app
+      shell: bash
