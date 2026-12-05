@@ -11,12 +11,21 @@ namespace dgm
      *  It stores difference of time between last two
      *  calls to reset.
      */
-    class [[nodiscard]] Time
+    class [[nodiscard]] Time final
     {
-    protected:
-        sf::Clock clock;
-        sf::Time elapsed;
-        float deltaTime;
+    public:
+        /**
+         *  Initializes time with some initial delta. Good when
+         *  zero would cause issues on the first frame, or when
+         *  some system needs to work on a fixed clock, or in
+         *  unit tests.
+         */
+        explicit Time(const sf::Time& initial = sf::Time::Zero)
+        {
+            reset();
+            elapsed = initial;
+            deltaTime = initial.asSeconds();
+        }
 
     public:
         /**
@@ -46,9 +55,9 @@ namespace dgm
             deltaTime = elapsed.asSeconds();
         }
 
-        Time() noexcept
-        {
-            reset();
-        }
+    private:
+        sf::Clock clock;
+        sf::Time elapsed = sf::Time::Zero;
+        float deltaTime = 0.f;
     };
 } // namespace dgm
