@@ -2,20 +2,11 @@
 #include <DemoData.hpp>
 #include <catch2/catch_all.hpp>
 
-class MockedTime : public dgm::Time
-{
-public:
-    MockedTime(sf::Time time)
-    {
-        elapsed = time;
-    }
-};
-
 TEST_CASE("[Animation]")
 {
     auto&& spritesheet = createDummySpritesheet();
     auto&& animation = dgm::Animation(spritesheet);
-    auto&& _25msElapsed = MockedTime(sf::Time(std::chrono::milliseconds(25)));
+    auto&& _25msElapsed = dgm::Time(sf::Time(std::chrono::milliseconds(25)));
 
     SECTION("set/getSpeed works")
     {

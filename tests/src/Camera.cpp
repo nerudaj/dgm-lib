@@ -3,15 +3,6 @@
 
 using Catch::Approx;
 
-class TestableTime_Camera : public dgm::Time
-{
-public:
-    TestableTime_Camera(float dt)
-    {
-        deltaTime = dt;
-    }
-};
-
 sf::FloatRect getFullScreenRect()
 {
     return sf::FloatRect {
@@ -74,7 +65,7 @@ TEST_CASE("Camera")
                 sf::seconds(1.f),
                 [](float x) -> float { return x; });
 
-            TestableTime_Camera time(0.1f);
+            auto&& time = dgm::Time(sf::seconds(0.1f));
             for (unsigned i = 0; i < 10; i++)
             {
                 REQUIRE(camera.isMoving());

@@ -12,22 +12,18 @@ jobs:
     runs-on: ubuntu-24.04  # You can also use windows-latest or macos-latest
 
     steps:
-      # Step 1: Checkout repository
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # Step 2: Install cppcheck
       - name: Install Cppcheck
         run: |
           sudo apt-get update
           sudo apt-get install -y cppcheck
 
-      # Step 3: Run cppcheck
       - name: Run static analysis
         run: |
           cppcheck --enable=style --quiet --error-exitcode=1 lib/ -I lib/include
 
-      # Step 4: Upload cppcheck report (optional)
       - name: Save cppcheck report
         if: always()
         run: |
