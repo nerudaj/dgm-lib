@@ -52,5 +52,5 @@ jobs:
 
     - name: Test
       run: |
-        ctest --preset clang -C Debug -E app
+        ctest --preset clang -C Debug -E unit-tests-linux-unfriendly
       shell: bash

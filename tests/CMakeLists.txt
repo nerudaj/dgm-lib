@@ -38,4 +38,4 @@ list(REMOVE_ITEM SOURCES "${APP_TEST_FILE}" )
 list(REMOVE_ITEM SOURCES "${CAMERA_TEST_FILE}" )
 
 make_test_target ( "unit-tests" "${HEADERS}" "${SOURCES}" )
-make_test_target ( "unit-tests-app" "${HEADERS}" "${APP_TEST_FILE};${CAMERA_TEST_FILE};${CATCH_SRC}" )
+make_test_target ( "unit-tests-linux-unfriendly" "${HEADERS}" "${APP_TEST_FILE};${CAMERA_TEST_FILE};${CATCH_SRC}" )
