@@ -52,5 +52,5 @@ jobs:
 
     - name: Test
       run: |
-        cmake --build --preset clang --config Debug -E app
+        ctest --preset clang -C Debug -E app
       shell: bash
