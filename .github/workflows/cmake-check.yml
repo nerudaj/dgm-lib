@@ -1,0 +1,25 @@
+name: CMake-Check
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup cmake-check
+      run: |
+        pip3 install check-cmake
+      shell: cmd
+
+    - name: Run check
+      run: |
+        check-cmake --recurse .
+      shell: cmd
