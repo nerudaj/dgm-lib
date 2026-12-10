@@ -8,9 +8,38 @@
 
 This project is an extension library for [SFML](http://sfml-dev.org). The library provides primitives for collision computations, vector manipulations, animations, particle system and convenience wrappers for main render window and camera manipulation. The library is fully compatible with Visual Studio 2022 and Clang for Android (shipped with Android Studio).
 
-## AI Contribution Policy
+Hello world (opens a window and shows a red circle within):
 
-AI-generated contributions are prohibited, because other OSS projects could lose their collective minds if they ever wanted to depend on this project.
+```cpp
+#include <DGM/dgm.hpp>
+
+int main(int, char* [])
+{
+	auto&& window = dgm::Window({ 1280,720 }, "Test", false);
+
+	const dgm::Circle circle({640.f, 360.f}, 20.f);
+
+	while (window.isOpen())
+	{
+		while (const auto event = window.pollEvent())
+		{
+			if (event->is<sf::Event::Closed>()) std::ignore = window.close();
+		}
+
+		window.clear();
+
+		circle.debugRender(window, sf::Color::Red);
+
+		window.display();
+	}
+
+	return 0;
+}
+```
+
+## Contributing
+
+AI-generated contributions are prohibited. For other kinds of contributions, please check out [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Table of contents
 
@@ -18,6 +47,7 @@ AI-generated contributions are prohibited, because other OSS projects could lose
  * [How to build](#how-to-build)
  * [Integration](#integration)
  * [Development](#development)
+ * [Examples](#examples)
  * [Documentation](#documentation)
  * [Dependencies](#dependencies)
  * [Versioning](#versioning)
@@ -83,7 +113,7 @@ Under Releases section on Github you can find prepared releases.
 
 ## Development
 
-Dependencies are managed via CPM. Latest CPM script is downloaded during configure and written into the `cmake` folder.
+Dependencies are managed via CPM (unless disabled).
 
 Project has following options:
 
@@ -98,7 +128,24 @@ Project has following options:
  * `DGM_DONT_LOOK_FOR_JSON` - Default: OFF. When enabled, CMake won't attempt to locate nlohmann::json through `find_package`.
  * `DGM_DONT_FETCH_JSON` - Default: OFF. WHen enabled, CMake won't bring in nlohmann::json through CPM.
 
-`DGM_BUILD_*` and options are disabled when the library is used as a dependency to improve build times and to ensure proper placement of build artifacts. The `DGM_DONT_LOOK_FOR_SFML` and `DGM_DONT_FETCH_SFML` are used to affect how SFML is sourced into the library. If you for example use both TGUI and dgm-lib, you want to ensure both these libraries are using the same version of SFML. Therefore, you can disable automatic fetching. On the other hand, if you only want to use SFLM from within dgm-lib, you can save time during configure by not looking for SFML and fetching it through CPM right away. Same applies for `DGM_DONT_LOOK_FOR_JSON`/`DGM_DONT_FETCH_JSON`
+`DGM_BUILD_*` and `DGM_OVERRIDE_RUNTIME_OUTPUT_DIR` options are disabled when the library is used as a dependency to improve build times and to ensure proper placement of build artifacts. The `DGM_DONT_LOOK_FOR_SFML` and `DGM_DONT_FETCH_SFML` are used to affect how SFML is sourced into the library. If you for example use both TGUI and dgm-lib, you want to ensure both these libraries are using the same version of SFML. Therefore, you can disable automatic fetching. On the other hand, if you only want to use SFML from within dgm-lib, you can save time during configure by not looking for SFML and fetching it through CPM right away. Same applies for `DGM_DONT_LOOK_FOR_JSON`/`DGM_DONT_FETCH_JSON`.
+
+## Examples
+
+Check out the [examples](examples) folder for demos of various features of this library, namely:
+ - [Tilemaps](examples/example-01-tilemap/Main.cpp)
+ - [Controller integration](examples/example-02-controller/Main.cpp)
+ - [Math utilities](examples/example-03-math/Main.cpp)
+ - [Particle effects](examples/example-04-particle-effects/Main.cpp)
+ - [Camera](examples/example-05-camera-manual-control/Main.cpp)
+ - [Multiple cameras](examples/example-10-camera-minimap/Main.cpp)
+ - [Spatial buffer](examples/example-06-spatial-buffer/Main.cpp)
+ - [Texture atlas](examples/example-07-texture-atlas/Main.cpp)
+ - [Pathfinding](examples/example-08-pathfind/Main.cpp)
+ - [Collisions](examples/example-09-collisions/Main.cpp)
+ - [App state pattern](examples/example-11-appstate/Main.cpp)
+ - [Raycasting](examples/example-12-raycaster/Main.cpp)
+ - [Android compilation](examples/example-android)
 
 ## Documentation
 
@@ -118,6 +165,12 @@ These are fetched automatically through CMake CPM.
 ## Versioning
 
 This library is trying its best to follow the semantic versioning.
+
+### Breaking changes
+
+ * Minor breaking changes such as adding `final` or `[[nodiscard]]` are allowed to happen without prior notice
+ * Moderate breaking changes (removing a method from interface, dropping CMake option) can happen only after deprecation in the previous minor version
+ * Major breaking change (migration to a next major version of SFML) would only happen with a next major version bump
 
 ## Who's using dgm-lib?
 
