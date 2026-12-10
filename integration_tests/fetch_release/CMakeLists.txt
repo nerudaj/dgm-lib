@@ -2,7 +2,7 @@ cmake_minimum_required ( VERSION 3.26 )
 
 include ( "${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/cpp-init.cmake" )
 
-project ( fetch_release )
+project ( fetch_release VERSION 0.0.1 )
 
 message ( "Git branch: ${GIT_BRANCH}" )
 message ( "Latest tag: ${LATEST_TAG}" )

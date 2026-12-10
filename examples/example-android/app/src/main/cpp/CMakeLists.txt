@@ -1,6 +1,6 @@
 cmake_minimum_required ( VERSION 3.28 )
 
-project ( example )
+project ( example VERSION 0.0.1 )
 
 add_subdirectory ( ../../../../../.. )
 
