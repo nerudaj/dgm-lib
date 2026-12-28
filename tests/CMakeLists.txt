@@ -37,7 +37,7 @@ set ( CONTROLLER_TEST_FILE "${CMAKE_CURRENT_SOURCE_DIR}/src/Controller.cpp" ) # 
 glob_headers_and_sources ( HEADERS SOURCES )
 list(REMOVE_ITEM SOURCES "${APP_TEST_FILE}" )
 list(REMOVE_ITEM SOURCES "${CAMERA_TEST_FILE}" )
-list(REMOVE_ITEM SOURCES "${CAMERA_TCONTROLLER_TEST_FILEEST_FILE}" )
+list(REMOVE_ITEM SOURCES "${CONTROLLER_TEST_FILE}" )
 
 make_test_target ( "unit-tests" "${HEADERS}" "${SOURCES}" )
 make_test_target ( "unit-tests-linux-unfriendly" "${HEADERS}" "${APP_TEST_FILE};${CAMERA_TEST_FILE};${CATCH_SRC};${CONTROLLER_TEST_FILE}" )
