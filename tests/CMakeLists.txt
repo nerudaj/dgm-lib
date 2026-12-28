@@ -37,6 +37,7 @@ set ( PROBLEMATIC_TESTS # Tests that require X server
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/Controller.cpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/ResourceManager.cpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/TextureAtlas.cpp"
+	"${CMAKE_CURRENT_SOURCE_DIR}/src/TileMap.cpp"
 )
 
 glob_headers_and_sources ( HEADERS SOURCES )
