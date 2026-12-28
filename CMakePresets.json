@@ -19,8 +19,8 @@
             "inherits": "base",
             "generator": "Ninja Multi-Config",
             "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang$penv{CLANG_SUFFIX}",
-                "CMAKE_CXX_COMPILER": "clang++$penv{CLANG_SUFFIX}",
+                "CMAKE_C_COMPILER": "clang$env{CLANG_SUFFIX}",
+                "CMAKE_CXX_COMPILER": "clang++$env{CLANG_SUFFIX}",
                 "CMAKE_CXX_FLAGS": "-stdlib=libc++"
             }
         },
