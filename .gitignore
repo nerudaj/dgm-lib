@@ -39,6 +39,8 @@ examples/example-android/app/build
 *.out
 *.app
 
+.env
+
 # Build artifact folders
 vsbuild
 RELEASE
